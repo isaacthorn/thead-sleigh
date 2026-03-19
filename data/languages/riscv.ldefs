@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<language_definitions>
+  <language processor="RISCV"
+            endian="little"
+            size="32"
+            variant="XuanTie"
+            version="1.0"
+            slafile="riscv.lp32d.thead.sla"
+            processorspec="RV64.pspec"
+            id="RISCV:LE:32:XuanTie">
+    <description>RISC-V 32 little T-Head/XuanTie extensions</description>
+    <compiler name="gcc" spec="riscv32-fp.cspec" id="gcc"/>
+    <external_name tool="DWARF.register.mapping.file" name="riscv32.dwarf"/>
+  </language>
+  <language processor="RISCV"
+            endian="little"
+            size="64"
+            variant="XuanTie"
+            version="1.0"
+            slafile="riscv.lp64d.thead.sla"
+            processorspec="RV64.pspec"
+            id="RISCV:LE:64:XuanTie">
+    <description>RISC-V 64 little T-Head/XuanTie extensions</description>
+    <compiler name="gcc" spec="riscv64-fp.cspec" id="gcc"/>
+    <external_name tool="DWARF.register.mapping.file" name="riscv64.dwarf"/>
+  </language>
+</language_definitions>

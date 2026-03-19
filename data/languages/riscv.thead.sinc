@@ -1,0 +1,26 @@
+# XTheadCmo - Cache Management Operations
+
+define pcodeop th_dcache_call;
+define pcodeop th_dcache_ciall;
+define pcodeop th_dcache_iall;
+define pcodeop th_dcache_cpa;
+
+:th.dcache.call is op0006=0x0B & op0711=0x0 & funct3=0x0 & op1519=0x0 & op2024=0x1 & funct7=0x0
+{
+    th_dcache_call();
+}
+
+:th.dcache.ciall is op0006=0x0B & op0711=0x0 & funct3=0x0 & op1519=0x0 & op2024=0x3 & funct7=0x0
+{
+    th_dcache_ciall();
+}
+
+:th.dcache.iall is op0006=0x0B & op0711=0x0 & funct3=0x0 & op1519=0x0 & op2024=0x2 & funct7=0x0
+{
+    th_dcache_iall();
+}
+
+:th.dcache.cpa rs1 is op0006=0x0B & op0711=0x0 & funct3=0x0 & rs1 & op2024=0x9 & funct7=0x1
+{
+    th_dcache_cpa(rs1);
+}
