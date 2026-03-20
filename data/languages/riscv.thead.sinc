@@ -1,26 +1,667 @@
 # XTheadCmo - Cache Management Operations
 
 define pcodeop th_dcache_call;
-define pcodeop th_dcache_ciall;
-define pcodeop th_dcache_iall;
-define pcodeop th_dcache_cpa;
-
-:th.dcache.call is op0006=0x0B & op0711=0x0 & funct3=0x0 & op1519=0x0 & op2024=0x1 & funct7=0x0
+:th.dcache.call is op0006=0xB & op0711=0x0 & funct3=0x0 & op1519=0x0 & op2024=0x1 & funct7=0x0
 {
     th_dcache_call();
 }
 
-:th.dcache.ciall is op0006=0x0B & op0711=0x0 & funct3=0x0 & op1519=0x0 & op2024=0x3 & funct7=0x0
+define pcodeop th_dcache_ciall;
+:th.dcache.ciall is op0006=0xB & op0711=0x0 & funct3=0x0 & op1519=0x0 & op2024=0x3 & funct7=0x0
 {
     th_dcache_ciall();
 }
 
-:th.dcache.iall is op0006=0x0B & op0711=0x0 & funct3=0x0 & op1519=0x0 & op2024=0x2 & funct7=0x0
+define pcodeop th_dcache_iall;
+:th.dcache.iall is op0006=0xB & op0711=0x0 & funct3=0x0 & op1519=0x0 & op2024=0x2 & funct7=0x0
 {
     th_dcache_iall();
 }
 
-:th.dcache.cpa rs1 is op0006=0x0B & op0711=0x0 & funct3=0x0 & rs1 & op2024=0x9 & funct7=0x1
+define pcodeop th_dcache_cpa;
+:th.dcache.cpa rs1 is op0006=0xB & op0711=0x0 & funct3=0x0 & rs1 & op2024=0x9 & funct7=0x1
 {
     th_dcache_cpa(rs1);
+}
+
+define pcodeop th_dcache_cipa;
+:th.dcache.cipa rs1 is op0006=0xB & op0711=0x0 & funct3=0x0 & rs1 & op2024=0xB & funct7=0x1
+{
+    th_dcache_cipa(rs1);
+}
+
+define pcodeop th_dcache_ipa;
+:th.dcache.ipa rs1 is op0006=0xB & op0711=0x0 & funct3=0x0 & rs1 & op2024=0xA & funct7=0x1
+{
+    th_dcache_ipa(rs1);
+}
+
+define pcodeop th_dcache_cva;
+:th.dcache.cva rs1 is op0006=0xB & op0711=0x0 & funct3=0x0 & rs1 & op2024=0x5 & funct7=0x1
+{
+    th_dcache_cva(rs1);
+}
+
+define pcodeop th_dcache_civa;
+:th.dcache.civa rs1 is op0006=0xB & op0711=0x0 & funct3=0x0 & rs1 & op2024=0x7 & funct7=0x1
+{
+    th_dcache_civa(rs1);
+}
+
+define pcodeop th_dcache_iva;
+:th.dcache.iva rs1 is op0006=0xB & op0711=0x0 & funct3=0x0 & rs1 & op2024=0x6 & funct7=0x1
+{
+    th_dcache_iva(rs1);
+}
+
+define pcodeop th_dcache_csw;
+:th.dcache.csw rs1 is op0006=0xB & op0711=0x0 & funct3=0x0 & rs1 & op2024=0x1 & funct7=0x1
+{
+    th_dcache_csw(rs1);
+}
+
+define pcodeop th_dcache_cisw;
+:th.dcache.cisw rs1 is op0006=0xB & op0711=0x0 & funct3=0x0 & rs1 & op2024=0x3 & funct7=0x1
+{
+    th_dcache_cisw(rs1);
+}
+
+define pcodeop th_dcache_isw;
+:th.dcache.isw rs1 is op0006=0xB & op0711=0x0 & funct3=0x0 & rs1 & op2024=0x2 & funct7=0x1
+{
+    th_dcache_isw(rs1);
+}
+
+define pcodeop th_dcache_cpal1;
+:th.dcache.cpal1 rs1 is op0006=0xB & op0711=0x0 & funct3=0x0 & rs1 & op2024=0x8 & funct7=0x1
+{
+    th_dcache_cpal1(rs1);
+}
+
+define pcodeop th_dcache_cval1;
+:th.dcache.cval1 rs1 is op0006=0xB & op0711=0x0 & funct3=0x0 & rs1 & op2024=0x4 & funct7=0x1
+{
+    th_dcache_cval1(rs1);
+}
+
+define pcodeop th_icache_iall;
+:th.icache.iall is op0006=0xB & op0711=0x0 & funct3=0x0 & op1519=0x0 & op2024=0x10 & funct7=0x0
+{
+    th_icache_iall();
+}
+
+define pcodeop th_icache_ialls;
+:th.icache.ialls is op0006=0xB & op0711=0x0 & funct3=0x0 & op1519=0x0 & op2024=0x11 & funct7=0x0
+{
+    th_icache_ialls();
+}
+
+define pcodeop th_icache_ipa;
+:th.icache.ipa rs1 is op0006=0xB & op0711=0x0 & funct3=0x0 & rs1 & op2024=0x18 & funct7=0x1
+{
+    th_icache_ipa(rs1);
+}
+
+define pcodeop th_icache_iva;
+:th.icache.iva rs1 is op0006=0xB & op0711=0x0 & funct3=0x0 & rs1 & op2024=0x10 & funct7=0x1
+{
+    th_icache_iva(rs1);
+}
+
+define pcodeop th_l2cache_call;
+:th.l2cache.call is op0006=0xB & op0711=0x0 & funct3=0x0 & op1519=0x0 & op2024=0x15 & funct7=0x0
+{
+    th_l2cache_call();
+}
+
+define pcodeop th_l2cache_ciall;
+:th.l2cache.ciall is op0006=0xB & op0711=0x0 & funct3=0x0 & op1519=0x0 & op2024=0x17 & funct7=0x0
+{
+    th_l2cache_ciall();
+}
+
+define pcodeop th_l2cache_iall;
+:th.l2cache.iall is op0006=0xB & op0711=0x0 & funct3=0x0 & op1519=0x0 & op2024=0x16 & funct7=0x0
+{
+    th_l2cache_iall();
+}
+
+# XTheadSync - Multi-core Synchronisation Instructions
+define pcodeop th_sfence_vmas;
+define pcodeop th_out_of_order_barrier;
+define pcodeop th_pipeline_flush;
+
+:th.sfence.vmas rs1,rs2 is op0006=0xB & op0711=0x0 & funct3=0x0 & rs1 & rs2 & funct7=0x2
+{
+    th_sfence_vmas(rs1,rs2);
+}
+
+:th.sync is op0006=0xB & op0711=0x0 & funct3=0x0 & op1519=0x0 & op2024=0x18 & funct7=0x0
+{
+    th_out_of_order_barrier();
+}
+
+:th.sync.s is op0006=0xB & op0711=0x0 & funct3=0x0 & op1519=0x0 & op2024=0x19 & funct7=0x0
+{
+    th_out_of_order_barrier();
+}
+
+:th.sync.i is op0006=0xB & op0711=0x0 & funct3=0x0 & op1519=0x0 & op2024=0x1A & funct7=0x0
+{
+    th_out_of_order_barrier();
+    th_pipeline_flush();
+}
+
+:th.sync.is is op0006=0xB & op0711=0x0 & funct3=0x0 & op1519=0x0 & op2024=0x1B & funct7=0x0
+{
+    th_out_of_order_barrier();
+    th_pipeline_flush();
+}
+
+# XTheadBa - Address Calculation Instructions
+
+:th.addsl rd,rs1,rs2,op2526 is op0006=0xB & rd & funct3=0x1 & rs1 & rs2 & op2526 & funct5=0x0
+{
+    rd = rs1 + (rs2 << op2526);
+}
+
+# XTheadBb - Basic Bit-Manipulation
+
+:th.srri rd,rs1,op2025 is op0006=0xB & rd & funct3=0x1 & rs1 & op2025 & op2631=0x4
+{
+    local amount: 4 = op2025 & 0x1F;
+    local hi: 4 = rs1 >> amount;
+    local lo: 4 = rs1 << (32 - amount);
+    rd = hi | lo;
+}
+
+# RV64 ONLY
+# :th.srriw rd,rs1,op2024 is op0006=0xB & rd & funct3=0x1 & rs1 & op2024 & funct7=0xA
+# {
+#     # TODO
+# }
+
+:th.ext rd,rs1,op2631,op2025 is op0006=0xB & rd & funct3=0x2 & rs1 & op2631 & op2025
+{
+    local width:4     = op2631 - op2025 + 1;
+    local mask:4      = (1 << width) - 1;
+    local extracted:4 = (rs1 >> op2025) & mask;
+    local shift:4     = 32 - width;
+    rd = (extracted << shift) s>> shift;
+}
+
+:th.extu rd,rs1,op2631,op2025 is op0006=0xB & rd & funct3=0x3 & rs1 & op2631 & op2025
+{
+    local width:4 = op2631 - op2025 + 1;
+    local mask:4  = (1 << width) - 1;
+    rd = (rs1 >> op2025) & mask;
+}
+
+:th.ff0 rd,rs1 is op0006=0xB & rd & funct3=0x1 & rs1 & op2031=0x840
+{
+    rd = lzcount(~rs1);
+}
+
+:th.ff1 rd,rs1 is op0006=0xB & rd & funct3=0x1 & rs1 & op2031=0x860
+{
+    rd = lzcount(rs1);
+}
+
+:th.rev rd,rs1 is op0006=0xB & rd & funct3=0x1 & rs1 & op2031=0x820
+{
+    rd = (
+        (((rs1 & 0x000000FF) << 24) & 0xFF000000) |
+        (((rs1 & 0x0000FF00) <<  8) & 0x00FF0000) |
+        (((rs1 & 0x00FF0000) >>  8) & 0x0000FF00) |
+        (((rs1 & 0xFF000000) >> 24) & 0x000000FF)
+    );
+}
+
+# RV64 ONLY
+# :th.revw rd,rs1 is op0006=0xB & rd & funct3=0x1 & rs1 & op2031=0x900
+# {
+#     # TODO
+# }
+
+:th.tstnbz rd,rs1 is op0006=0xB & rd & funct3=0x1 & rs1 & op2031=0x800
+{
+    rd = 0x0;
+    if ((rs1 & 0xFF000000) != 0x00000000) goto <check_b1>;
+    rd = rd | 0xFF000000;
+    <check_b1>
+    if ((rs1 & 0x00FF0000) != 0x00000000) goto <check_b2>;
+    rd = rd | 0x00FF0000;
+    <check_b2>
+    if ((rs1 & 0x0000FF00) != 0x00000000) goto <check_b3>;
+    rd = rd | 0x0000FF00;
+    <check_b3>
+    if ((rs1 & 0x000000FF) != 0x00000000) goto <done>;
+    rd = rd | 0x000000FF;
+    <done>
+}
+
+# XTheadBs - Single-Bit Instructions
+
+:th.tst rd,rs1,op2025 is op0006=0xB & rd & funct3=0x1 & rs1 & op2025 & op2631=0x22
+{
+    local mask:4 = 1 << op2025;
+    rd = 0;
+    if ((rs1 & mask) == 0) goto <done>;
+    rd = 1;
+    <done>
+}
+
+# XTheadCondMov - Conditional Move
+
+:th.mveqz rd,rs1,rs2 is op0006=0xB & rd & funct3=0x1 & rs1 & rs2 & op2531=0x20
+{
+    if (rs2 != 0x0) goto <done>;
+    rd = rs1;
+    <done>
+}
+
+:th.mvnez rd,rs1,rs2 is op0006=0xB & rd & funct3=0x1 & rs1 & rs2 & op2531=0x21
+{
+    if (rs2 == 0x0) goto <done>;
+    rd = rs1;
+    <done>
+}
+
+# XTheadMemIdx - Indexed Memory Operations
+
+:th.lbia rd,(rs1),op2024,op2526 is op0006=0xB & rd & funct3=0x4 & rs1 & op2024 & op2526 & op2731=0x3
+{
+    rd = sext(*[ram]:1 rs1);
+    rs1 = rs1 + (op2024:4 << op2526);
+}
+
+:th.lbib rd,(rs1),op2024,op2526 is op0006=0xB & rd & funct3=0x4 & rs1 & op2024 & op2526 & op2731=0x1
+{
+    rs1 = rs1 + (op2024:4 << op2526);
+    rd = sext(*[ram]:1 rs1);
+}
+
+:th.lbuia rd,(rs1),op2024,op2526 is op0006=0xB & rd & funct3=0x4 & rs1 & op2024 & op2526 & op2731=0x13
+{
+    rd = zext(*[ram]:1 rs1);
+    rs1 = rs1 + (op2024:4 << op2526);
+}
+
+:th.lbuib rd,(rs1),op2024,op2526 is op0006=0xB & rd & funct3=0x4 & rs1 & op2024 & op2526 & op2731=0x11
+{
+    rs1 = rs1 + (op2024:4 << op2526);
+    rd = zext(*[ram]:1 rs1);
+}
+
+:th.lhia rd,(rs1),op2024,op2526 is op0006=0xB & rd & funct3=0x4 & rs1 & op2024 & op2526 & op2731=0x7
+{
+    rd = sext(*[ram]:2 rs1);
+    rs1 = rs1 + (op2024:4 << op2526);
+}
+
+:th.lhib rd,(rs1),op2024,op2526 is op0006=0xB & rd & funct3=0x4 & rs1 & op2024 & op2526 & op2731=0x5
+{
+    rs1 = rs1 + (op2024:4 << op2526);
+    rd = sext(*[ram]:2 rs1);
+}
+
+:th.lhuia rd,(rs1),op2024,op2526 is op0006=0xB & rd & funct3=0x4 & rs1 & op2024 & op2526 & op2731=0x17
+{
+    rd = zext(*[ram]:2 rs1);
+    rs1 = rs1 + (op2024:4 << op2526);
+}
+
+:th.lhuib rd,(rs1),op2024,op2526 is op0006=0xB & rd & funct3=0x4 & rs1 & op2024 & op2526 & op2731=0x15
+{
+    rs1 = rs1 + (op2024:4 << op2526);
+    rd = zext(*[ram]:2 rs1);
+}
+
+:th.lwia rd,(rs1),op2024,op2526 is op0006=0xB & rd & funct3=0x4 & rs1 & op2024 & op2526 & op2731=0xB
+{
+    rd = *[ram]:4 rs1;
+    rs1 = rs1 + (op2024:4 << op2526);
+}
+
+:th.lwib rd,(rs1),op2024,op2526 is op0006=0xB & rd & funct3=0x4 & rs1 & op2024 & op2526 & op2731=0x9
+{
+    rs1 = rs1 + (op2024:4 << op2526);
+    rd = *[ram]:4 rs1;
+}
+
+# RV64 ONLY
+# :th.lwuia rd,(rs1),op2024,op2526 is op0006=0xB & rd & funct3=0x4 & rs1 & op2024 & op2526 & op2731=0x1B
+# {
+#     # TODO
+# }
+
+# RV64 ONLY
+# :th.lwuib rd,(rs1),op2024,op2526 is op0006=0xB & rd & funct3=0x4 & rs1 & op2024 & op2526 & op2731=0x19
+# {
+#     # TODO
+# }
+
+# RV64 ONLY
+# :th.ldia rd,(rs1),op2024,op2526 is op0006=0xB & rd & funct3=0x4 & rs1 & op2024 & op2526 & op2731=0xF
+# {
+#     # TODO
+# }
+
+# RV64 ONLY
+# :th.ldib rd,(rs1),op2024,op2526 is op0006=0xB & rd & funct3=0x4 & rs1 & op2024 & op2526 & op2731=0xD
+# {
+#     # TODO
+# }
+
+:th.sbia rd,(rs1),op2024,op2526 is op0006=0xB & rd & funct3=0x5 & rs1 & op2024 & op2526 & op2731=0x3
+{
+    *[ram]:1 rs1 = rd;
+    rs1 = rs1 + (op2024:4 << op2526);
+}
+
+:th.sbib rd,(rs1),op2024,op2526 is op0006=0xB & rd & funct3=0x5 & rs1 & op2024 & op2526 & op2731=0x1
+{
+    rs1 = rs1 + (op2024:4 << op2526);
+    *[ram]:1 rs1 = rd;
+}
+
+:th.shia rd,(rs1),op2024,op2526 is op0006=0xB & rd & funct3=0x5 & rs1 & op2024 & op2526 & op2731=0x7
+{
+    *[ram]:2 rs1 = rd;
+    rs1 = rs1 + (op2024:4 << op2526);
+}
+
+:th.shib rd,(rs1),op2024,op2526 is op0006=0xB & rd & funct3=0x5 & rs1 & op2024 & op2526 & op2731=0x5
+{
+    rs1 = rs1 + (op2024:4 << op2526);
+    *[ram]:2 rs1 = rd;
+}
+
+:th.swia rd,(rs1),op2024,op2526 is op0006=0xB & rd & funct3=0x5 & rs1 & op2024 & op2526 & op2731=0xB
+{
+    *[ram]:4 rs1 = rd;
+    rs1 = rs1 + (op2024:4 << op2526);
+}
+
+:th.swib rd,(rs1),op2024,op2526 is op0006=0xB & rd & funct3=0x5 & rs1 & op2024 & op2526 & op2731=0x9
+{
+    rs1 = rs1 + (op2024:4 << op2526);
+    *[ram]:4 rs1 = rd;
+}
+
+# RV64 ONLY
+# :th.sdia rd,(rs1),op2024,op2526 is op0006=0xB & rd & funct3=0x5 & rs1 & op2024 & op2526 & op2731=0xF
+# {
+#     # TODO
+# }
+
+# RV64 ONLY
+# :th.sdib rd,(rs1),op2024,op2526 is op0006=0xB & rd & funct3=0x5 & rs1 & op2024 & op2526 & op2731=0xD
+# {
+#     # TODO
+# }
+
+:th.lrb rd,rs1,rs2,op2526 is op0006=0xB & rd & funct3=0x4 & rs1 & rs2 & op2526 & op2731=0x0
+{
+    local addr:4 = rs1 + (rs2 << op2526);
+    rd = sext(*[ram]:1 addr);
+}
+
+:th.lrbu rd,rs1,rs2,op2526 is op0006=0xB & rd & funct3=0x4 & rs1 & rs2 & op2526 & op2731=0x10
+{
+    local addr:4 = rs1 + (rs2 << op2526);
+    rd = zext(*[ram]:1 addr);
+}
+
+:th.lrh rd,rs1,rs2,op2526 is op0006=0xB & rd & funct3=0x4 & rs1 & rs2 & op2526 & op2731=0x4
+{
+    local addr:4 = rs1 + (rs2 << op2526);
+    rd = sext(*[ram]:2 addr);
+}
+
+:th.lrhu rd,rs1,rs2,op2526 is op0006=0xB & rd & funct3=0x4 & rs1 & rs2 & op2526 & op2731=0x14
+{
+    local addr:4 = rs1 + (rs2 << op2526);
+    rd = zext(*[ram]:2 addr);
+}
+
+:th.lrw rd,rs1,rs2,op2526 is op0006=0xB & rd & funct3=0x4 & rs1 & rs2 & op2526 & op2731=0x8
+{
+    local addr:4 = rs1 + (rs2 << op2526);
+    rd = *[ram]:4 addr;
+}
+
+# RV64 ONLY
+# :th.lrwu rd,rs1,rs2,op2526 is op0006=0xB & rd & funct3=0x4 & rs1 & rs2 & op2526 & op2731=0x18
+# {
+#     # TODO
+# }
+
+# RV64 ONLY
+# :th.lrd rd,rs1,rs2,op2526 is op0006=0xB & rd & funct3=0x4 & rs1 & rs2 & op2526 & op2731=0xC
+# {
+#     # TODO
+# }
+
+:th.srb rd,rs1,rs2,op2526 is op0006=0xB & rd & funct3=0x5 & rs1 & rs2 & op2526 & op2731=0x0
+{
+    local addr:4 = rs1 + (rs2 << op2526);
+    *[ram]:1 addr = rd;
+}
+
+:th.srh rd,rs1,rs2,op2526 is op0006=0xB & rd & funct3=0x5 & rs1 & rs2 & op2526 & op2731=0x4
+{
+    local addr:4 = rs1 + (rs2 << op2526);
+    *[ram]:2 addr = rd;
+}
+
+:th.srw rd,rs1,rs2,op2526 is op0006=0xB & rd & funct3=0x5 & rs1 & rs2 & op2526 & op2731=0x8
+{
+    local addr:4 = rs1 + (rs2 << op2526);
+    *[ram]:4 addr = rd;
+}
+
+# RV64 ONLY
+# :th.srd rd,rs1,rs2,op2526 is op0006=0xB & rd & funct3=0x5 & rs1 & rs2 & op2526 & op2731=0xC
+# {
+#     # TODO
+# }
+
+# RV64 ONLY
+# :th.lurb rd,rs1,rs2,op2526 is op0006=0xB & rd & funct3=0x4 & rs1 & rs2 & op2526 & op2731=0x2
+# {
+#     # TODO
+# }
+
+# RV64 ONLY
+# :th.lurbu rd,rs1,rs2,op2526 is op0006=0xB & rd & funct3=0x4 & rs1 & rs2 & op2526 & op2731=0x12
+# {
+#     # TODO
+# }
+
+# RV64 ONLY
+# :th.lurh rd,rs1,rs2,op2526 is op0006=0xB & rd & funct3=0x4 & rs1 & rs2 & op2526 & op2731=0x6
+# {
+#     # TODO
+# }
+
+# RV64 ONLY
+# :th.lurhu rd,rs1,rs2,op2526 is op0006=0xB & rd & funct3=0x4 & rs1 & rs2 & op2526 & op2731=0x16
+# {
+#     # TODO
+# }
+
+# RV64 ONLY
+# :th.lurw rd,rs1,rs2,op2526 is op0006=0xB & rd & funct3=0x4 & rs1 & rs2 & op2526 & op2731=0xA
+# {
+#     # TODO
+# }
+
+# RV64 ONLY
+# :th.lurwu rd,rs1,rs2,op2526 is op0006=0xB & rd & funct3=0x4 & rs1 & rs2 & op2526 & op2731=0x1A
+# {
+#     # TODO
+# }
+
+# RV64 ONLY
+# :th.lurd rd,rs1,rs2,op2526 is op0006=0xB & rd & funct3=0x4 & rs1 & rs2 & op2526 & op2731=0xE
+# {
+#     # TODO
+# }
+
+# RV64 ONLY
+# :th.surb rd,rs1,rs2,op2526 is op0006=0xB & rd & funct3=0x5 & rs1 & rs2 & op2526 & op2731=0x2
+# {
+#     # TODO
+# }
+
+# RV64 ONLY
+# :th.surh rd,rs1,rs2,op2526 is op0006=0xB & rd & funct3=0x5 & rs1 & rs2 & op2526 & op2731=0x6
+# {
+#     # TODO
+# }
+
+# RV64 ONLY
+# :th.surw rd,rs1,rs2,op2526 is op0006=0xB & rd & funct3=0x5 & rs1 & rs2 & op2526 & op2731=0xA
+# {
+#     # TODO
+# }
+
+# RV64 ONLY
+# :th.surd rd,rs1,rs2,op2526 is op0006=0xB & rd & funct3=0x5 & rs1 & rs2 & op2526 & op2731=0xE
+# {
+#     # TODO
+# }
+
+# XTheadMemPair - Two-GPR Memory Operations
+
+# RV64 ONLY
+# :th.ldd rd,rs2,(rs1),op2526,4 is op0006=0xB & rd & funct3=0x4 & rs1 & rs2 & op2526 & op2731=0x1F
+# {
+#     # TODO
+# }
+
+:th.lwd rd,rs2,(rs1),op2526,3 is op0006=0xB & rd & funct3=0x4 & rs1 & rs2 & op2526 & op2731=0x1C
+{
+    local addr:4 = rs1 + (op2526:4 << 3);
+    rd = *[ram]:4 addr;
+    rs2 = *[ram]:4 (addr + 4);
+}
+
+:th.lwud rd,rs2,(rs1),op2526,3 is op0006=0xB & rd & funct3=0x4 & rs1 & rs2 & op2526 & op2731=0x1E
+{
+    local addr:4 = rs1 + (op2526:4 << 3);
+    rd = *[ram]:4 addr;
+    rs2 = *[ram]:4 (addr + 4);
+}
+
+# RV64 ONLY
+# :th.sdd rd,rs2,(rs1),op2526,4 is op0006=0xB & rd & funct3=0x5 & rs1 & rs2 & op2526 & op2731=0x1F
+# {
+#     # TODO
+# }
+
+:th.swd rd,rs2,(rs1),op2526,3 is op0006=0xB & rd & funct3=0x5 & rs1 & rs2 & op2526 & op2731=0x1C
+{
+    local addr:4 = rs1 + (op2526:4 << 3);
+    *[ram]:4 addr = rd;
+    *[ram]:4 (addr + 4) = rs2;
+}
+
+# XTheadFMemIdx - Indexed Memory Operations for Floating-Point Registers
+
+:th.flrd rd,rs1,rs2,op2526 is op0006=0xB & rd & funct3=0x6 & rs1 & rs2 & op2526 & op2731=0xC
+{
+    # TODO
+}
+
+:th.flrw rd,rs1,rs2,op2526 is op0006=0xB & rd & funct3=0x6 & rs1 & rs2 & op2526 & op2731=0x8
+{
+    # TODO
+}
+
+:th.flurd rd,rs1,rs2,op2526 is op0006=0xB & rd & funct3=0x6 & rs1 & rs2 & op2526 & op2731=0xE
+{
+    # TODO
+}
+
+:th.flurw rd,rs1,rs2,op2526 is op0006=0xB & rd & funct3=0x6 & rs1 & rs2 & op2526 & op2731=0xA
+{
+    # TODO
+}
+
+:th.fsrd rd,rs1,rs2,op2526 is op0006=0xB & rd & funct3=0x7 & rs1 & rs2 & op2526 & op2731=0xC
+{
+    # TODO
+}
+
+:th.fsrw rd,rs1,rs2,op2526 is op0006=0xB & rd & funct3=0x7 & rs1 & rs2 & op2526 & op2731=0x8
+{
+    # TODO
+}
+
+:th.fsurd rd,rs1,rs2,op2526 is op0006=0xB & rd & funct3=0x7 & rs1 & rs2 & op2526 & op2731=0xE
+{
+    # TODO
+}
+
+:th.fsurw rd,rs1,rs2,op2526 is op0006=0xB & rd & funct3=0x7 & rs1 & rs2 & op2526 & op2731=0xA
+{
+    # TODO
+}
+
+# XTheadMac - Multiple-Accumulate Instructions
+
+:th.mula rd,rs1,rs2 is op0006=0xB & rd & funct3=0x1 & rs1 & rs2 & funct7=0x10
+{
+    # TODO
+}
+
+:th.mulah rd,rs1,rs2 is op0006=0xB & rd & funct3=0x1 & rs1 & rs2 & funct7=0x14
+{
+    # TODO
+}
+
+:th.mulaw rd,rs1,rs2 is op0006=0xB & rd & funct3=0x1 & rs1 & rs2 & funct7=0x12
+{
+    # TODO
+}
+
+:th.muls rd,rs1,rs2 is op0006=0xB & rd & funct3=0x1 & rs1 & rs2 & funct7=0x11
+{
+    # TODO
+}
+
+:th.mulsh rd,rs1,rs2 is op0006=0xB & rd & funct3=0x1 & rs1 & rs2 & funct7=0x15
+{
+    # TODO
+}
+
+:th.mulsw rd,rs1,rs2 is op0006=0xB & rd & funct3=0x1 & rs1 & rs2 & funct7=0x13
+{
+    # TODO
+}
+
+# XTheadFmv - Double-Precision Floating-Point High-Bit Data Transmission Instruction
+
+:th.fmv.x.hw rd,fs1 is op0006=0xB & rd & funct3=0x1 & fs1 & op2024=0x0 & funct7=0x60
+{
+    # TODO
+}
+
+:th.fmv.hw.x rd,fs1 is op0006=0xB & rd & funct3=0x1 & fs1 & op2024=0x0 & funct7=0x50
+{
+    # TODO
+}
+
+# XTheadInt - Acceleration Interruption Instructions
+
+:th.ipush is op0006=0xB & op0711=0x0 & funct3=0x0 & op1531=0x00080
+{
+    # TODO
+}
+
+:th.ipop is op0006=0xB & op0711=0x0 & funct3=0x0 & op1531=0x000A0
+{
+    # TODO
 }
