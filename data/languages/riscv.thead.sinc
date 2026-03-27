@@ -272,60 +272,70 @@ define pcodeop th_pipeline_flush;
 :th.lbia rd,(rs1),op2024,op2526 is op0006=0xB & rd & funct3=0x4 & rs1 & op2024 & op2526 & op2731=0x3
 {
     rd = sext(*[ram]:1 rs1);
-    rs1 = rs1 + (op2024:4 << op2526);
+    local incbase:4 = (op2024:4 << 27) s>> 27;
+    rs1 = rs1 + (incbase << op2526);
 }
 
 :th.lbib rd,(rs1),op2024,op2526 is op0006=0xB & rd & funct3=0x4 & rs1 & op2024 & op2526 & op2731=0x1
 {
-    rs1 = rs1 + (op2024:4 << op2526);
+    local incbase:4 = (op2024:4 << 27) s>> 27;
+    rs1 = rs1 + (incbase << op2526);
     rd = sext(*[ram]:1 rs1);
 }
 
 :th.lbuia rd,(rs1),op2024,op2526 is op0006=0xB & rd & funct3=0x4 & rs1 & op2024 & op2526 & op2731=0x13
 {
     rd = zext(*[ram]:1 rs1);
-    rs1 = rs1 + (op2024:4 << op2526);
+    local incbase:4 = (op2024:4 << 27) s>> 27;
+    rs1 = rs1 + (incbase << op2526);
 }
 
 :th.lbuib rd,(rs1),op2024,op2526 is op0006=0xB & rd & funct3=0x4 & rs1 & op2024 & op2526 & op2731=0x11
 {
-    rs1 = rs1 + (op2024:4 << op2526);
+    local incbase:4 = (op2024:4 << 27) s>> 27;
+    rs1 = rs1 + (incbase << op2526);
     rd = zext(*[ram]:1 rs1);
 }
 
 :th.lhia rd,(rs1),op2024,op2526 is op0006=0xB & rd & funct3=0x4 & rs1 & op2024 & op2526 & op2731=0x7
 {
     rd = sext(*[ram]:2 rs1);
-    rs1 = rs1 + (op2024:4 << op2526);
+    local incbase:4 = (op2024:4 << 27) s>> 27;
+    rs1 = rs1 + (incbase << op2526);
 }
 
 :th.lhib rd,(rs1),op2024,op2526 is op0006=0xB & rd & funct3=0x4 & rs1 & op2024 & op2526 & op2731=0x5
 {
-    rs1 = rs1 + (op2024:4 << op2526);
+    local incbase:4 = (op2024:4 << 27) s>> 27;
+    rs1 = rs1 + (incbase << op2526);
     rd = sext(*[ram]:2 rs1);
 }
 
 :th.lhuia rd,(rs1),op2024,op2526 is op0006=0xB & rd & funct3=0x4 & rs1 & op2024 & op2526 & op2731=0x17
 {
     rd = zext(*[ram]:2 rs1);
-    rs1 = rs1 + (op2024:4 << op2526);
+    local incbase:4 = (op2024:4 << 27) s>> 27;
+    rs1 = rs1 + (incbase << op2526);
 }
 
 :th.lhuib rd,(rs1),op2024,op2526 is op0006=0xB & rd & funct3=0x4 & rs1 & op2024 & op2526 & op2731=0x15
 {
-    rs1 = rs1 + (op2024:4 << op2526);
+    local incbase:4 = (op2024:4 << 27) s>> 27;
+    rs1 = rs1 + (incbase << op2526);
     rd = zext(*[ram]:2 rs1);
 }
 
 :th.lwia rd,(rs1),op2024,op2526 is op0006=0xB & rd & funct3=0x4 & rs1 & op2024 & op2526 & op2731=0xB
 {
     rd = *[ram]:4 rs1;
-    rs1 = rs1 + (op2024:4 << op2526);
+    local incbase:4 = (op2024:4 << 27) s>> 27;
+    rs1 = rs1 + (incbase << op2526);
 }
 
 :th.lwib rd,(rs1),op2024,op2526 is op0006=0xB & rd & funct3=0x4 & rs1 & op2024 & op2526 & op2731=0x9
 {
-    rs1 = rs1 + (op2024:4 << op2526);
+    local incbase:4 = (op2024:4 << 27) s>> 27;
+    rs1 = rs1 + (incbase << op2526);
     rd = *[ram]:4 rs1;
 }
 
@@ -356,36 +366,42 @@ define pcodeop th_pipeline_flush;
 :th.sbia rd,(rs1),op2024,op2526 is op0006=0xB & rd & funct3=0x5 & rs1 & op2024 & op2526 & op2731=0x3
 {
     *[ram]:1 rs1 = rd;
-    rs1 = rs1 + (op2024:4 << op2526);
+    local incbase:4 = (op2024:4 << 27) s>> 27;
+    rs1 = rs1 + (incbase << op2526);
 }
 
 :th.sbib rd,(rs1),op2024,op2526 is op0006=0xB & rd & funct3=0x5 & rs1 & op2024 & op2526 & op2731=0x1
 {
-    rs1 = rs1 + (op2024:4 << op2526);
+    local incbase:4 = (op2024:4 << 27) s>> 27;
+    rs1 = rs1 + (incbase << op2526);
     *[ram]:1 rs1 = rd;
 }
 
 :th.shia rd,(rs1),op2024,op2526 is op0006=0xB & rd & funct3=0x5 & rs1 & op2024 & op2526 & op2731=0x7
 {
     *[ram]:2 rs1 = rd;
-    rs1 = rs1 + (op2024:4 << op2526);
+    local incbase:4 = (op2024:4 << 27) s>> 27;
+    rs1 = rs1 + (incbase << op2526);
 }
 
 :th.shib rd,(rs1),op2024,op2526 is op0006=0xB & rd & funct3=0x5 & rs1 & op2024 & op2526 & op2731=0x5
 {
-    rs1 = rs1 + (op2024:4 << op2526);
+    local incbase:4 = (op2024:4 << 27) s>> 27;
+    rs1 = rs1 + (incbase << op2526);
     *[ram]:2 rs1 = rd;
 }
 
 :th.swia rd,(rs1),op2024,op2526 is op0006=0xB & rd & funct3=0x5 & rs1 & op2024 & op2526 & op2731=0xB
 {
     *[ram]:4 rs1 = rd;
-    rs1 = rs1 + (op2024:4 << op2526);
+    local incbase:4 = (op2024:4 << 27) s>> 27;
+    rs1 = rs1 + (incbase << op2526);
 }
 
 :th.swib rd,(rs1),op2024,op2526 is op0006=0xB & rd & funct3=0x5 & rs1 & op2024 & op2526 & op2731=0x9
 {
-    rs1 = rs1 + (op2024:4 << op2526);
+    local incbase:4 = (op2024:4 << 27) s>> 27;
+    rs1 = rs1 + (incbase << op2526);
     *[ram]:4 rs1 = rd;
 }
 
